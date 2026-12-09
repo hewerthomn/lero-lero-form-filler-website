@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade — Lero Lero – Form Filler</title>
+<meta name="description" content="Política de Privacidade — Lero Lero – Form Filler">
+<link rel="canonical" href="https://lero.hewerthomn.com.br/privacy/">
+<link rel="alternate" hreflang="pt-BR" href="https://lero.hewerthomn.com.br/privacy/">
+<link rel="alternate" hreflang="en" href="https://lero.hewerthomn.com.br/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://lero.hewerthomn.com.br/privacy/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="../src/style.css">
+</head>
+<body class="min-h-screen bg-white text-slate-900 antialiased">
+<header class="border-b border-slate-200 bg-white"><div class="shell flex flex-wrap items-center justify-between gap-4 py-4"><a class="flex items-center gap-3" href="../"><img src="/images/icon.png" width="40" height="40" class="rounded-xl" alt=""><span><strong class="block text-slate-950">Lero Lero</strong><span class="block text-xs text-slate-500">Form Filler</span></span></a><nav aria-label="Navegação" class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-600"><a href="../#features">Recursos</a><a href="../privacy/" aria-current="page">Privacidade</a><a href="../support/" >Suporte</a><a href="../en/privacy/" hreflang="en" lang="en" class="rounded-lg border border-slate-200 px-3 py-2">English</a><a class="primary" href="https://chromewebstore.google.com/detail/lero-lero-form-filler/cidebndmaglagjbfajjheijogjncokom"><img src="/images/chrome-store.svg" width="20" height="20" alt="">Instalar no Chrome</a></nav></div></header>
+<main class="grow">
+<section class="border-b border-slate-200 bg-slate-50"><div class="narrow py-14"><p class="font-semibold text-blue-600">Privacidade</p><h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Política de Privacidade — Lero Lero – Form Filler</h1></div></section><article class="narrow policy py-12"><p>Última atualização: 7 de dezembro de 2026</p>
+<p>Esta política se aplica ao <strong>Lero Lero – Form Filler</strong>, versão 2.2.0 e posteriores. Todos os recursos estão disponíveis sem conta ou pagamento.</p>
+<h2>Resumo</h2>
+<p>O Lero Lero prioriza o processamento local no preenchimento de formulários. Conteúdo de formulários, valores gerados, profiles, templates, valores fixos e registros temporários de inspeção da página não são enviados ao desenvolvedor.</p>
+<p>A extensão também oferece provedores opcionais de IA <strong>BYOK (Bring Your Own Key)</strong>. As credenciais são armazenadas no armazenamento privado local da extensão e não são enviadas ao desenvolvedor. Requisições remotas de IA seguem diretamente ao provedor escolhido e habilitado pelo usuário. O Lero Lero não envia formulários automaticamente para IA: uma requisição ocorre apenas após configurar um provedor e acionar um recurso de IA.</p>
+<h2>Dados tratados pela extensão</h2>
+<h3>Metadados de sites e formulários</h3>
+<p>Após o usuário acionar a extensão na página, ela pode ler metadados necessários para detectar e preencher campos, incluindo tipo, rótulo, <code>name</code>, <code>id</code>, placeholder, autocomplete, rótulos de acessibilidade, seletores, restrições de validação, opções de seleção e valores de radio/checkbox.</p>
+<p>O editor visual de profiles intencionalmente <strong>não</strong> captura o valor textual atual de inputs de texto ou textareas em seu registro de inspeção. Metadados não textuais, como opções de seleção e valores de radio, podem ser incluídos porque são necessários para configurar e visualizar regras de preenchimento.</p>
+<p>Esses metadados permanecem locais, exceto quando incluídos em uma requisição de IA explicitamente acionada.</p>
+<h3>URL da página atual</h3>
+<p>Após o acionamento da extensão, a URL atual é utilizada localmente para identificar o profile aplicável e criar regras de correspondência. A extensão não solicita acesso ao histórico do Chrome, não mantém um banco de histórico de navegação e não envia URLs de páginas ao desenvolvedor.</p>
+<h3>Configurações, profiles, templates e valores fixos</h3>
+<p>Configurações e profiles são armazenados em <code>chrome.storage.local</code>. Profiles podem conter regras de URL, seletores CSS, geradores, templates, dependências e valores fixos fornecidos pelo usuário.</p>
+<p>O usuário pode inserir informações pessoais em valores fixos ou templates. Esses valores permanecem no armazenamento local da extensão, exceto se o usuário incluir explicitamente essas informações em uma requisição de IA ou enviar o formulário preenchido ao site utilizado.</p>
+<h3>Credenciais e configuração de IA BYOK</h3>
+<p>A extensão pode se conectar a:</p>
+<ul>
+<li>Ollama local em <code>127.0.0.1:11434</code> ou <code>localhost:11434</code>;</li>
+<li>Google Gemini;</li>
+<li>API HTTPS escolhida pelo usuário que implemente o contrato compatível com OpenAI para <code>/models</code> e <code>/chat/completions</code>.</li>
+</ul>
+<p>Chaves de API remotas são armazenadas separadamente de profiles e configurações em IndexedDB da origem da extensão. O SecretRepository criptografa os segredos localmente com AES-256-GCM e uma chave Web Crypto não extraível gerada para a origem da extensão. Segredos não são incluídos em exportações de profiles ou configurações, descritores de provedores expostos a scripts da página ou logs.</p>
+<p>Configurações não secretas, como modelo, estado de habilitação e URL base compatível com OpenAI, podem ser armazenadas localmente em <code>chrome.storage.local</code>.</p>
+<h3>Conteúdo de requisições de IA</h3>
+<p>A extensão não envia dados de formulários a um provedor de IA apenas porque ele está configurado. Ao acionar explicitamente uma ação assistida por IA, a extensão pode enviar o prompt e o contexto mínimo de campos/formulário necessário para a ação diretamente ao provedor selecionado. Para o preenchimento guiado, esses metadados limitados podem incluir rótulo, tipo semântico e de controle, idioma/estilo do texto, restrições de validação e orientações de formato derivadas de <code>pattern</code> ou placeholder HTML. Placeholders estruturados são reduzidos a máscaras de formato quando possível; orientações em linguagem natural são tratadas como metadados não confiáveis e limitados.</p>
+<p>Para <strong>Gemini e provedores remotos compatíveis com OpenAI</strong>, esse conteúdo sai do navegador e é tratado pelo provedor conforme seus próprios termos e política de privacidade. O desenvolvedor não opera um proxy e não recebe prompts, respostas ou chaves de API.</p>
+<p>Para <strong>Ollama</strong>, requisições são enviadas apenas ao endpoint local explicitamente habilitado. Não há fallback para a internet.</p>
+<h3>Estado temporário do editor e preenchimento guiado</h3>
+<p>O seletor visual e editor de profiles podem manter registros temporários de inspeção em <code>chrome.storage.session</code>, incluindo metadados de campos e identificadores de aba/janela necessários para voltar ao campo ou destacá-lo. O preenchimento guiado mantém valores atuais dos formulários apenas no estado transitório de página/execução necessário à interação. Por padrão, esses valores não são capturados de modo persistente.</p>
+<h3>Valores gerados</h3>
+<p>Nomes, endereços, identificadores, textos, datas, e-mails e outros valores fictícios são gerados localmente, exceto quando o usuário escolhe explicitamente uma ação de geração por IA. Valores inseridos em páginas não são enviados ao desenvolvedor nem persistidos pela extensão apenas por terem sido gerados ou preenchidos.</p>
+<h2>Como os dados são utilizados</h2>
+<p>Dados de sites e formulários são utilizados exclusivamente para as funcionalidades de preenchimento declaradas: detectar campos, gerar dados fictícios adequados, aplicar regras e templates, identificar profiles locais, visualizar/destacar regras, realizar preenchimento guiado e oferecer assistência opcional por IA iniciada pelo usuário.</p>
+<p>Credenciais BYOK são usadas apenas para autenticar requisições diretas ao provedor selecionado. O conteúdo da requisição de IA é usado apenas para atender à ação específica acionada.</p>
+<p>O Lero Lero não usa dados tratados para publicidade, criação de perfis comportamentais, avaliação de crédito, marketing não relacionado ou analytics comportamental.</p>
+<h2>Compartilhamento e transferência</h2>
+<p>O Lero Lero não vende, aluga ou transfere dados tratados a anunciantes ou corretores de dados.</p>
+<p>Quando o usuário aciona explicitamente uma ação de IA remota, o conteúdo da requisição segue diretamente ao provedor terceiro selecionado para <strong>funcionalidade do aplicativo</strong>. Chaves de API são enviadas apenas ao provedor correspondente e nunca ao desenvolvedor.</p>
+<h2>Retenção e exclusão</h2>
+<p>Ao atualizar de versões anteriores, a extensão remove apenas os registros locais obsoletos de licença e instalação. Configurações, profiles e credenciais de provedores existentes são preservados. Registros históricos de contas/pagamentos no servidor estão sujeitos a obrigações distintas de retenção e exclusão; entre em contato com o suporte para questões relacionadas a esses registros.</p>
+<ul>
+<li>Configurações e profiles permanecem no armazenamento local até o usuário alterá-los/removê-los, limpar os dados da extensão ou desinstalá-la.</li>
+<li>Dados temporários do editor/sessão ficam no estado de sessão/execução e podem ser limpos ao encerrar o fluxo/sessão.</li>
+<li>Chaves de API permanecem no armazenamento local criptografado até o usuário remover a chave, limpar os dados da extensão ou desinstalá-la.</li>
+<li>Valores gerados não são retidos apenas por terem sido inseridos em uma página.</li>
+<li>Arquivos JSON de configuração são criados apenas quando o usuário solicita a exportação. Credenciais de provedores de IA são excluídas das exportações.</li>
+</ul>
+<p>Provedores de IA terceiros podem reter ou tratar requisições conforme suas configurações, termos e políticas. Revise o provedor escolhido, especialmente antes de enviar informações sensíveis.</p>
+<h2>Permissões</h2>
+<p>A extensão solicita:</p>
+<ul>
+<li><code>storage</code> — configurações locais, profiles e configuração de provedores;</li>
+<li><code>contextMenus</code> — ação explícita de preencher o campo selecionado pelo menu de contexto;</li>
+<li><code>activeTab</code> — acesso temporário à aba atual após acionamento explícito, em vez de acesso permanente a sites;</li>
+<li><code>scripting</code> — injeção dos scripts de preenchimento empacotados na extensão na aba temporariamente autorizada.</li>
+</ul>
+<p>Não há permissões obrigatórias de acesso a hosts.</p>
+<p>O acesso de rede para IA é opcional e solicitado apenas quando o usuário habilita um provedor:</p>
+<ul>
+<li>Origens locais do Ollama são declaradas em <code>optional_host_permissions</code>; o Chrome solicita apenas a origem local escolhida;</li>
+<li>Gemini usa a permissão de host opcional <code>https://generativelanguage.googleapis.com/*</code>;</li>
+<li>O recurso genérico compatível com OpenAI declara um padrão HTTPS opcional para permitir a escolha do provedor, mas em tempo de execução solicita apenas a <strong>origem exata selecionada</strong> (por exemplo, <code>https://api.example.com/*</code>) após a habilitação explícita.</li>
+</ul>
+<p>O acesso opcional de hosts para IA não é usado para obter acesso permanente de navegação a sites. O acesso normal a páginas/formulários continua usando <code>activeTab</code> após uma ação do usuário.</p>
+<p>A extensão não solicita as permissões <code>history</code>, <code>cookies</code>, <code>downloads</code>, <code>identity</code> ou <code>tabs</code> ampla para esses fluxos.</p>
+<h2>Segurança e código remoto</h2>
+<p>A extensão usa Manifest V3, não utiliza código executável hospedado remotamente nem <code>eval</code> ou <code>new Function</code>. Scripts injetados via <code>chrome.scripting</code> são empacotados na extensão. Respostas de IA são tratadas como dados, não como código executável.</p>
+<p>Segredos dos provedores permanecem em contextos confiáveis da extensão. Módulos e credenciais de IA não são injetados em contextos de execução das páginas.</p>
+<h2>Uso limitado da Chrome Web Store</h2>
+<p>O Lero Lero – Form Filler usa informações obtidas por meio dos recursos de extensão do Chrome apenas para oferecer ou aprimorar sua finalidade única declarada e funcionalidades de preenchimento voltadas ao usuário, incluindo assistência por IA explicitamente acionada. Seu uso de informações está em conformidade com a <strong>Política de Dados do Usuário da Chrome Web Store, incluindo os requisitos de Uso Limitado</strong>.</p>
+<h2>Contato</h2>
+<p>Para questões sobre esta política, utilize o canal de suporte/contato publicado na página do Lero Lero – Form Filler na Chrome Web Store.</p><p><a href="../support/">Suporte</a></p></article>
+</main>
+<footer class="border-t border-slate-200 bg-slate-50"><div class="shell flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-slate-600"><p>© Lero Lero – Form Filler. Feito para desenvolvimento e testes.</p><div class="flex flex-wrap gap-5"><a href="../privacy/">Privacidade</a><a href="../support/">Suporte</a></div></div></footer>
+</body>
+</html>
